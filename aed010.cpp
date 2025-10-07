@@ -64,28 +64,6 @@ int main(){
       }
     }
 
-    
-    /* index = -1;
-    while (gap < 0){
-      index++;
-      
-      if(index >= niv.size()){
-        niv.push_back(0);
-      }
-      
-      if(gap + niv[index] >= 9){
-        ni += (9 - niv[index]) * pow(10, index);
-        gap -= 9 - niv[index];
-        niv[index] = 9;
-      }
-      else {
-        ni += gap * pow(10, index);
-        niv[index] += gap;
-        gap = 0;
-      }
-    }
-    acm.push_back(ni);
-  } */
   for (size_t i = 0; i < acm.size(); i++){
     std::cout << acm[i] << std::endl;
   }  
