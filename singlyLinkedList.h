@@ -188,6 +188,29 @@ public:
     return count;
   }
 
+  void remove(int pos){
+    if(!(-1 < pos && pos < length)) return;
+    if (pos == 0){
+      removeFirst();
+      return;
+    } 
+    if (pos == length- 1){
+      removeLast();
+      return;
+    } 
+    
+    int index = 0;
+    Node<T>* atual = first;
+    while (index < pos - 1){
+      atual = atual->getNext();
+      index++;
+    }
+    Node<T>* temp = atual->getNext();
+    atual->setNext(temp->getNext());
+    delete temp;
+    length--;
+  }
+
   
 };
 
