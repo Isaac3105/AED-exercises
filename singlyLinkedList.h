@@ -244,6 +244,27 @@ public:
     }
     length *= 2;
   }
+
+  void removeAll(const T & v){
+    if(isEmpty()) return;
+    int index = 0;
+    while (first != nullptr && first->getValue() == v){
+      removeFirst();
+    }
+
+    Node<T>* atual = first;
+    while (index < length - 1){
+      if (atual->getNext()->getValue() == v){
+        Node<T>* temp = atual->getNext();
+        atual->setNext(temp->getNext());
+        delete temp;
+        length--;
+        continue;
+      }
+      atual = atual->getNext();
+      index++;
+    }
+  }
 };
 
 
