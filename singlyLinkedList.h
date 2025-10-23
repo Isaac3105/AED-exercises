@@ -211,6 +211,28 @@ public:
     length--;
   }
 
+  void insert(int pos, const T & v){
+    if(!(-1 < pos && pos < length + 1)) return;
+    if (pos == 0){
+      addFirst(v);
+      return;
+    } 
+    if (pos == length){
+      addLast(v);
+      return;
+    } 
+    
+    int index = 0;
+    Node<T>* atual = first;
+    while (index < pos - 1){
+      atual = atual->getNext();
+      index++;
+    }
+    Node<T>* novo = new Node<T>(v, atual->getNext());
+    atual->setNext(novo);
+    length++;
+  }
+
   
 };
 
