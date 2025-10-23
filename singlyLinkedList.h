@@ -176,6 +176,18 @@ public:
     return atual->getValue();
   }
 
+  int count(T & v){
+    int index = 0;
+    int count = 0;
+    Node<T>* atual = first;
+    while (index < length){
+      count += atual->getValue() == v;
+      atual = atual->getNext();
+      index++;
+    }
+    return count;
+  }
+
   
 };
 
