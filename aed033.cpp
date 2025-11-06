@@ -19,17 +19,16 @@ int main(){
   }
 
   int index = 0;
-  while (n != 1){
-    index = (index + k - 1)%n;
+  while (n--){
+    index = (index + k - 1)%(n+1);
     int index2 = index;
     auto pointer = words.begin();
 
     while (index--) pointer++;
 
     std::cout << words[index2] << std::endl;
+
     words.erase(pointer);
     index = index2;
-    n--;
   }
-  std::cout << words[0] << std::endl;
 }
