@@ -1,18 +1,10 @@
 #include <iostream>
 #include <vector>
+#include <algorithm>
 
-int binary_search(int low, int high, int num, const std::vector<int> &nums){
-  int mid = low + (high - low) / 2;
-
-  if (low > high) return -1;
-  
-  if (nums[mid] == num) return mid;
-  
-  if (num < nums[mid]) high = mid - 1;
-
-  else if (num > nums[mid]) low = mid + 1;
-
-  return binary_search(low, high, num, nums);
+int binary_search(int num, const std::vector<int> &nums){
+  auto res = std::lower_bound(nums.begin(), nums.end(), num);
+  return res == nums.end() ? -1 : res - nums.begin();
 }
 
 
@@ -28,6 +20,6 @@ int main(){
   std::cin >> n;
   for (int i = 0; i < n; i++){
     std::cin >> temp;
-    std::cout << binary_search(0, nums.size() - 1, temp, nums) << std::endl;
+    std::cout << binary_search(temp, nums) << std::endl;
   }  
 }
