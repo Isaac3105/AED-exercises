@@ -18,7 +18,7 @@ int main(){
     }
     
     if(temp > max_elem) max_elem = temp;
-    if(atual <= 0) atual = 0;
+    if(atual < 0) atual = 0;
     if(atual > res) res = atual;
   }
   res = !all_neg ? res : max_elem;
