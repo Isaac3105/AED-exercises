@@ -170,6 +170,18 @@ public:
     }
     return cur->getValue();
   }
+
+  int count(T & v){
+    int res = 0, size = 1;
+    Node<T> *cur = first;
+    while (size != length){
+      size++;
+      if (cur->getValue() == v) res++;
+      cur = cur->getNext();
+    }
+    if (cur->getValue() == v) res++;
+    return res;
+  }
   // ------------------------------------------------------------
   // TODO: put the functions you need to implement below this
   // ------------------------------------------------------------
