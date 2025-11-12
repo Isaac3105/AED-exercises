@@ -182,6 +182,28 @@ public:
     if (cur->getValue() == v) res++;
     return res;
   }
+
+  void remove(int pos){
+    if(!(-1 < pos && pos < length)) return;
+    if(pos == 0){
+      removeFirst();
+      return;
+    }
+    if (pos == length- 1){
+      removeLast();
+      return;
+    }
+    int index = 0;
+    Node<T> *cur = first;
+    while(index != pos - 1){
+      index++;
+      cur = cur->getNext();
+    }
+    Node<T>* temp = cur->getNext();
+    cur->setNext(temp->getNext());
+    delete temp;
+    length--;
+  }
   // ------------------------------------------------------------
   // TODO: put the functions you need to implement below this
   // ------------------------------------------------------------
