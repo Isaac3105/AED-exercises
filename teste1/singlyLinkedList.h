@@ -225,6 +225,18 @@ public:
     cur->setNext(novo);
     length++;
   }
+
+  void duplicate(){
+    int index = 0;
+    Node<T>* atual = first;
+    while (index != length){
+      Node<T>* novo = new Node<T>(atual->getValue(), atual->getNext());
+      atual->setNext(novo);
+      atual = novo->getNext();
+      index++;
+    }
+    length *= 2;
+  }
   // ------------------------------------------------------------
   // TODO: put the functions you need to implement below this
   // ------------------------------------------------------------
