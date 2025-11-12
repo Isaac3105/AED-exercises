@@ -204,6 +204,27 @@ public:
     delete temp;
     length--;
   }
+
+  void insert(int pos, const T & v){
+    if(!(-1 < pos && pos < length+1)) return;
+    if(pos == 0){
+      addFirst(v);
+      return;
+    }
+    if (pos == length){
+      addLast(v);
+      return;
+    }
+    int index = 0;
+    Node<T> *cur = first;
+    while(index != pos - 1){
+      index++;
+      cur = cur->getNext();
+    }
+    Node<T>* novo = new Node<T>(v, cur->getNext());
+    cur->setNext(novo);
+    length++;
+  }
   // ------------------------------------------------------------
   // TODO: put the functions you need to implement below this
   // ------------------------------------------------------------
