@@ -220,6 +220,18 @@ public:
     if (right == nullptr && left == nullptr) return 1;
     return numberLeafs(left) + numberLeafs(right);
   }
+
+  bool strict(){
+    return strict(root);
+  }
+
+  bool strict(Node* leaf){
+    Node* left = leaf->left;
+    Node* right = leaf->right;
+    if (right == nullptr && left == nullptr) return 1;
+    else if(right != nullptr && left != nullptr) return strict(right) && strict(left);
+    else return 0;
+  }
 };
 
 
