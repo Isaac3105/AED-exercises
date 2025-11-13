@@ -254,6 +254,15 @@ public:
     return nodesLevel(index + 1, k, leaf->left) + nodesLevel(index + 1, k, leaf->right);
   }
 
+
+  int countEven(){
+    return countEven(root);
+  }
+
+  int countEven(Node* leaf){
+    if (leaf == nullptr) return 0;
+    return (leaf->value % 2 == 0) + countEven(leaf->left) + countEven(leaf->right);
+  }
 };
 
 
