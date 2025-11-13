@@ -244,6 +244,16 @@ public:
     return path(s.substr(1), leaf->left);
   }
 
+  int nodesLevel(int k){
+    return nodesLevel(0, k, root);
+  }
+
+  int nodesLevel(int index, int k, Node* leaf){
+    if(leaf == nullptr) return 0;
+    if(index == k) return 1;
+    return nodesLevel(index + 1, k, leaf->left) + nodesLevel(index + 1, k, leaf->right);
+  }
+
 };
 
 
