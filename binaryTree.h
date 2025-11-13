@@ -232,6 +232,18 @@ public:
     else if(right != nullptr && left != nullptr) return strict(right) && strict(left);
     else return 0;
   }
+
+  T& path(std::string s){
+    return path(s, root);
+  }
+
+  T& path(std::string s, Node* leaf){
+    if (s[0] == '_') return leaf->value;
+    if (s.size() == 0) return leaf->value;
+    if (s[0] == 'R') return path(s.substr(1), leaf->right);
+    return path(s.substr(1), leaf->left);
+  }
+
 };
 
 
