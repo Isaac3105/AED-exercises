@@ -263,6 +263,31 @@ public:
     if (leaf == nullptr) return 0;
     return (leaf->value % 2 == 0) + countEven(leaf->left) + countEven(leaf->right);
   }
+
+  int nodesLevelSum(int k){
+    return nodesLevelSum(0, k, root);
+  }
+
+  int nodesLevelSum(int index, int k, Node* leaf){
+    if(leaf == nullptr) return 0;
+    if(index == k) return leaf->value;
+    return nodesLevelSum(index + 1, k, leaf->left) + nodesLevelSum(index + 1, k, leaf->right);
+  }
+
+  std::vector<int> sumLevels(){
+    std::vector<int> res = {};
+    sumLevels(root, 0, res);
+    return res;
+  }
+
+  void sumLevels(Node* leaf, int index, std::vector<int> &levs){
+    if(leaf == nullptr) return;
+    if(index >= levs.size()) levs.push_back(leaf->value);
+    else levs[index] += leaf->value;
+    index++;
+    sumLevels(leaf->left, index, levs);
+    sumLevels(leaf->right, index, levs);
+  }
 };
 
 
