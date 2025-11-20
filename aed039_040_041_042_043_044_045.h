@@ -295,25 +295,10 @@ public:
 
   std::pair<int, std::string> maxSum(Node* leaf, int max, std::string path){
     if(leaf == nullptr) return {max, path.substr(0, path.length() - 1)};
-    
     std::pair<int,std::string> max1 = maxSum(leaf->left, max + leaf->value, path + "L"); 
     std::pair<int,std::string> max2 = maxSum(leaf->right, max + leaf->value, path + "R"); 
     return max1.first > max2.first ?  max1 : max2;
-
   }
-
 };
-
-
-/* 
-int res = 0;
-    if (leaf == nullptr)  return 0;
-    else res++;
-    left = leaf->left;
-    res += numberLeafs(left);
-    right = leaf->right;
-    res += numberLeafs(right);
-    return res; */
-
 
 #endif
