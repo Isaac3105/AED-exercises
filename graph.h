@@ -110,10 +110,18 @@ public:
   // TODO: put the functions you need to implement below this
   // ---------------------------------------------------------
 
+  int sum(std::list<Edge> lista){
+    int res = 0;
+    for (Edge i : lista) res += i.weight;
+    return res;
+  }
   int outDegree(int v){
     return nodes[v].adj.size();
   }
 
+  int weightedOutDegree(int v){
+    return sum(nodes[v].adj);
+  }
   
 };
 
