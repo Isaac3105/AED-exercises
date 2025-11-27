@@ -14,6 +14,7 @@
 #include <vector>
 #include <list>
 #include <queue>
+#include <algorithm>
 
 class Graph {
   struct Edge {
@@ -141,6 +142,30 @@ public:
       visitAllAdj(nodes[i]);
     }
     return res;    
+  }
+
+  void visitAllAdj(Node &node, int &size){
+    node.visited = true;
+    size++;
+
+    for (Edge i : node.adj){
+      if (!nodes[i.dest].visited) visitAllAdj(nodes[i.dest],size);
+    }
+  }
+
+  
+  int largestComponent(){
+    std::vector<int> sizes = {};
+    int size = 0;
+    for (int i = 1; i < nodes.size(); i++){
+      if(!nodes[i].visited) {
+        visitAllAdj(nodes[i], size);
+        sizes.push_back(size);
+        size = 0;
+      }
+    }
+    std::sort(sizes.begin(), sizes.end());
+    return sizes[sizes.size()-1];
   }
 };
 
