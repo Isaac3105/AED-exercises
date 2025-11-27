@@ -167,6 +167,29 @@ public:
     std::sort(sizes.begin(), sizes.end());
     return sizes[sizes.size()-1];
   }
+
+
+  void dfs_top(int v, std::list<int> &order) {
+    nodes[v].visited = true;
+    for (auto e : nodes[v].adj) {
+      int w = e.dest;
+      if (!nodes[w].visited)
+        dfs_top(w, order);
+    }
+    order.push_back(v);
+  }
+  
+  std::list<int> topologicalSorting(){
+    std::list<int> res = {};
+
+    for (int i = 1; i < (int)nodes.size(); ++i) nodes[i].visited = false;
+    for (int i = 1; i < nodes.size(); i++){
+      if(!nodes[i].visited) dfs_top(i, res);
+    }
+    std::reverse(res.begin(), res.end());
+    return res;
+  }
+
 };
 
 #endif
