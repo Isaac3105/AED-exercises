@@ -122,7 +122,26 @@ public:
   int weightedOutDegree(int v){
     return sum(nodes[v].adj);
   }
-  
+
+
+
+  void visitAllAdj(Node &node){
+    node.visited = true;
+
+    for (Edge i : node.adj){
+      if (!nodes[i.dest].visited) visitAllAdj(nodes[i.dest]);
+    }
+  }
+
+  int nrConnectedComponents(){
+    int res = 0;
+
+    for (int i = 1; i < nodes.size(); i++){
+      if(!nodes[i].visited) res++;
+      visitAllAdj(nodes[i]);
+    }
+    return res;    
+  }
 };
 
 #endif
