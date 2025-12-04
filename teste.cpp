@@ -1,5 +1,5 @@
 #include <iostream>
-#include "grath2.h"
+#include "graph.h"
 
 int main() {
 

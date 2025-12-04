@@ -133,8 +133,40 @@ public:
     return -1;
   }
 
+  int max_distance(int a){
+    nodes[a].distance = 0;
+    for (int i=1; i<=n; i++) nodes[i].visited = false;
+    std::queue<int> q;
+    q.push(a);
+    nodes[a].visited = true;
+    while (!q.empty()) {
+      int u = q.front(); 
+      q.pop();
+      for (auto e : nodes[u].adj) {
+        int w = e.dest;
+        if (!nodes[w].visited) {
+          nodes[w].distance = nodes[u].distance + 1;
+          q.push(w);
+          nodes[w].visited = true; 
+        }
+      }
+    }
+    return -1;
+  }
+
   int distance(int a, int b){
     return min_distance(a, b);
+  }
+
+  int diameter(){
+    int max = 0;
+    for (int i = 1; i <= n; i++){
+      max_distance(i);
+      for (int j = 1; j <= n; j++){
+        max = std::max(max, nodes[j].distance);
+      }
+    }
+    return max;
   }
 };
 
