@@ -165,8 +165,12 @@ public:
       for (int j = 1; j <= n; j++){
         max = std::max(max, nodes[j].distance);
       }
+      
+      for (int k = 1; k <= n; k++){
+        if(!nodes[k].visited) return -1;
+      }
     }
-    return max;
+    return max;  
   }
 };
 
