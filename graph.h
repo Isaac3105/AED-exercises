@@ -14,6 +14,7 @@
 #include <vector>
 #include <list>
 #include <queue>
+#include <algorithm>
 
 class Graph {
   struct Edge {
@@ -24,7 +25,7 @@ class Graph {
   struct Node {
     std::list<Edge> adj; // The list of outgoing edges (to adjacent nodes)
     bool visited;        // Has the node been visited in a graph traversal?
-    int distance;
+    int state;
   };
 	
   int n;                   // Graph size (vertices are numbered from 1 to n)
@@ -111,68 +112,109 @@ public:
   // TODO: put the functions you need to implement below this
   // ---------------------------------------------------------
 
-  int min_distance(int a, int b){
-    nodes[a].distance = 0;
-    for (int i=1; i<=n; i++) nodes[i].visited = false;
-    std::queue<int> q;
-    q.push(a);
-    nodes[a].visited = true;
-    while (!q.empty()) {
-      int u = q.front(); 
-      q.pop();
-      if (u == b) return nodes[u].distance;
-      for (auto e : nodes[u].adj) {
-        int w = e.dest;
-        if (!nodes[w].visited) {
-          nodes[w].distance = nodes[u].distance + 1;
-          q.push(w);
-          nodes[w].visited = true; 
-        }
+  int sum(std::list<Edge> lista){
+    int res = 0;
+    for (Edge i : lista) res += i.weight;
+    return res;
+  }
+  int outDegree(int v){
+    return nodes[v].adj.size();
+  }
+
+  int weightedOutDegree(int v){
+    return sum(nodes[v].adj);
+  }
+
+
+
+  void visitAllAdj(Node &node){
+    node.visited = true;
+
+    for (Edge i : node.adj){
+      if (!nodes[i.dest].visited) visitAllAdj(nodes[i.dest]);
+    }
+  }
+
+  int nrConnectedComponents(){
+    int res = 0;
+
+    for (int i = 1; i < (int) nodes.size(); i++){
+      if(!nodes[i].visited) res++;
+      visitAllAdj(nodes[i]);
+    }
+    return res;    
+  }
+
+  void visitAllAdj(Node &node, int &size){
+    node.visited = true;
+    size++;
+
+    for (Edge i : node.adj){
+      if (!nodes[i.dest].visited) visitAllAdj(nodes[i.dest],size);
+    }
+  }
+
+  
+  int largestComponent(){
+    std::vector<int> sizes = {};
+    int size = 0;
+    for (int i = 1; i < (int) nodes.size(); i++){
+      if(!nodes[i].visited) {
+        visitAllAdj(nodes[i], size);
+        sizes.push_back(size);
+        size = 0;
       }
     }
-    return -1;
+    std::sort(sizes.begin(), sizes.end());
+    return sizes[sizes.size()-1];
   }
 
-  int max_distance(int a){
-    nodes[a].distance = 0;
-    for (int i=1; i<=n; i++) nodes[i].visited = false;
-    std::queue<int> q;
-    q.push(a);
-    nodes[a].visited = true;
-    while (!q.empty()) {
-      int u = q.front(); 
-      q.pop();
-      for (auto e : nodes[u].adj) {
-        int w = e.dest;
-        if (!nodes[w].visited) {
-          nodes[w].distance = nodes[u].distance + 1;
-          q.push(w);
-          nodes[w].visited = true; 
-        }
-      }
+
+  void dfs_top(int v, std::list<int> &order) {
+    nodes[v].visited = true;
+    for (auto e : nodes[v].adj) {
+      int w = e.dest;
+      if (!nodes[w].visited)
+        dfs_top(w, order);
     }
-    return -1;
+    order.push_back(v);
+  }
+  
+  std::list<int> topologicalSorting(){
+    std::list<int> res = {};
+
+    for (int i = 1; i < (int) nodes.size(); i++) nodes[i].visited = false;
+
+    for (int i = 1; i < (int) nodes.size(); i++){
+      if(!nodes[i].visited) dfs_top(i, res);
+    }
+    std::reverse(res.begin(), res.end());
+    return res;
   }
 
-  int distance(int a, int b){
-    return min_distance(a, b);
-  }
-
-  int diameter(){
-    int max = 0;
+  bool hasCycle(){
+    bool res = false;
+    for (Node n : nodes){
+      n.state = 0;
+    }
     for (int i = 1; i <= n; i++){
-      max_distance(i);
-      for (int j = 1; j <= n; j++){
-        max = std::max(max, nodes[j].distance);
-      }
-      
-      for (int k = 1; k <= n; k++){
-        if(!nodes[k].visited) return -1;
+      if (nodes[i].state == 0){
+        dfs_cycle(nodes[i], res);
       }
     }
-    return max;  
+    return res;
   }
+
+  void dfs_cycle(Node& n, bool &res){
+    n.state = 1;
+    for (Edge e : n.adj){
+      if (nodes[e.dest].state == 1){
+        res = true;
+      } else if(nodes[e.dest].state == 0) dfs_cycle(nodes[e.dest], res);
+    }
+    n.state = 2;
+  }
+
 };
 
 #endif
-
