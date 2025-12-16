@@ -250,6 +250,16 @@ public:
     if (c == 'L') return pathRec(node->left, copy, pos + 1);
     return pathRec(node->right, copy, pos + 1);
   }
+
+  int nodesLevel(int k){
+    return nodesLevelRec(root, 0, k);
+  }
+
+  int nodesLevelRec(Node* node, int atual, int k){
+    if (node == nullptr) return 0;
+    if (atual == k) return 1;
+    return nodesLevelRec(node->left, atual + 1, k) + nodesLevelRec(node->right, atual + 1, k);
+  }
 };
 
 

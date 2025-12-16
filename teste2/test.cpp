@@ -13,9 +13,9 @@ void read() {
   int n;
   std::cin >> n;
   for (int i = 0; i<n; i++) {
-    std::string s;
-    std::cin >> s;
-    std::cout << "t.path(\"" << s << "\") = " << t.path(s) << std::endl;
+    int k;
+    std::cin >> k;
+    std::cout << "t.nodesLevel(" << k << ") = " << t.nodesLevel(k) << std::endl;
   }
 }
 
