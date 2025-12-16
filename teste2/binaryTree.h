@@ -223,6 +223,20 @@ public:
       numberLeafsRec(node->right, res);
     }
   }
+
+  bool strict(){
+    bool res = true;
+    strictRec(root, res);
+    return res;
+  }
+
+  void strictRec(Node* node, bool &res){
+    if(node == nullptr) return;
+    if((node->left != nullptr) != (node->right != nullptr)) res = false;
+    if (!res) return;
+    strictRec(node->left, res);
+    strictRec(node->right, res);
+  }
 };
 
 

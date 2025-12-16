@@ -4,13 +4,13 @@
 #include "binaryTree.h"
 
 // Read a tree of type t assuming "N" as the null value
-// call t.numberLeafs() method and write its output
+// call t.strict() method and write its output
 template <typename T>
 void read() {
   BTree<T> t;
   t.read("N");
 
-  std::cout << "t.numberLeafs() = " << t.numberLeafs() << std::endl;
+  std::cout << "t.strict() = " << (t.strict()?"true":"false") << std::endl;
 }
 
 int main() {
@@ -26,3 +26,4 @@ int main() {
   
   return 0;
 }
+
