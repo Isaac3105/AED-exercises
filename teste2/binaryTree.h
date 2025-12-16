@@ -15,6 +15,7 @@
 #include <string>
 #include <queue>
 #include <stack>
+#include <stdexcept>
 
 template <class T> class BTree {
 private:
@@ -236,6 +237,18 @@ public:
     if (!res) return;
     strictRec(node->left, res);
     strictRec(node->right, res);
+  }
+
+  T & path(std::string s){
+    if (s == "_") return root->value;
+    return pathRec(root, s, 0);
+  }
+
+  T & pathRec(Node* node, const std::string &copy, size_t pos) {
+    if (pos >= copy.size()) return node->value;
+    char c = copy[pos];
+    if (c == 'L') return pathRec(node->left, copy, pos + 1);
+    return pathRec(node->right, copy, pos + 1);
   }
 };
 
