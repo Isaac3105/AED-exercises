@@ -260,6 +260,19 @@ public:
     if (atual == k) return 1;
     return nodesLevelRec(node->left, atual + 1, k) + nodesLevelRec(node->right, atual + 1, k);
   }
+
+  int countEven(){
+    int res = 0;
+    countEvenRec(root, res);
+    return res;
+  }
+
+  void countEvenRec(Node* node, int &res){
+    if(node == nullptr) return;
+    res += (node->value % 2 == 0);
+    countEvenRec(node->left, res);
+    countEvenRec(node->right, res);
+  }
 };
 
 
