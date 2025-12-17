@@ -11,10 +11,7 @@ int main() {
   // For each graph: read, call the method and delete graph at the end
   for (int i=1; i<=n; i++) {
     Graph *g = Graph::readGraph();
-    std::list<int> order = g->topologicalSorting();
-    std::cout << "Graph #" << i << ":";
-    for (int v : order) std::cout << " " << v;
-    std::cout << std::endl;
+    std::cout << "Graph #" << i << ": hasCycle() = " << (g->hasCycle()?"true":"false") << std::endl;
     delete g;
   }
     

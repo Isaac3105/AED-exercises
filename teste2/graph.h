@@ -25,6 +25,7 @@ class Graph {
     std::list<Edge> adj; // The list of outgoing edges (to adjacent nodes)
     bool visited;        // Has the node been visited in a graph traversal?
     int distance;
+    int state;
   };
 	
   int n;                   // Graph size (vertices are numbered from 1 to n)
@@ -201,6 +202,27 @@ public:
       if (!nodes[e.dest].visited) visitAndAppend(e.dest, res);
     }
     res.push_front(i);
+  }
+
+  bool hasCycle(){
+    bool res = 0;
+    for (size_t i = 1; i < nodes.size(); i++){
+      if(nodes[i].state == 0) visitAndCycle(i, res);
+      if(res) return res;
+    }
+    return res;
+  }
+
+  void visitAndCycle(int i, bool& res){
+    nodes[i].state = 1;
+    for (auto e : nodes[i].adj){
+      if(nodes[e.dest].state == 1){
+        res = 1;
+        return;
+      }
+      visitAndCycle(e.dest, res);
+    }
+    nodes[i].state = 2;
   }
 };
 
