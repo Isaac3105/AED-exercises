@@ -186,6 +186,22 @@ public:
       if(!nodes[e.dest].visited) countAndVisit(e.dest, size);
     }
   }
+
+  std::list<int> topologicalSorting(){
+    std::list<int> res;
+    for (size_t i = 1; i < nodes.size(); i++){
+      if(!nodes[i].visited) visitAndAppend(i, res);
+    }
+    return res;
+  }
+
+  void visitAndAppend(int i, std::list<int>& res){
+    nodes[i].visited = true;
+    for (auto e : nodes[i].adj){
+      if (!nodes[e.dest].visited) visitAndAppend(e.dest, res);
+    }
+    res.push_front(i);
+  }
 };
 
 #endif
