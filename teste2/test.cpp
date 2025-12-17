@@ -9,14 +9,8 @@
 void read() {
   BTree<int> t;
   t.read("N");
-
-  std::cout << "t.sumLevels() = {";
-  std::vector<int> sum = t.sumLevels();
-  for (int i=0; i<(int)sum.size(); i++) {
-    if (i>0) std::cout << ",";
-    std::cout << sum[i];
-  }
-  std::cout << "}" << std::endl;
+  
+  std::cout << "t.maxSum() = \"" << t.maxSum() << "\"" << std::endl;
 }
 
 int main() {

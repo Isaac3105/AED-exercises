@@ -287,6 +287,20 @@ public:
     sumLevelsRec(node->left, atual + 1, res);
     sumLevelsRec(node->right, atual + 1, res);
   }
+
+  std::string maxSum(){
+    std::pair<int, std::string> res = {0, ""};
+    std::pair<int, std::string> atual = {0, ""};
+    maxSumRec(root, res, atual);
+    return res.second;
+  }
+
+  void maxSumRec(Node* node, std::pair<int, std::string>& res, std::pair<int, std::string> atual){
+    atual.first += node->value;
+    if(atual.first > res.first) res = atual;
+    if (node->left != nullptr) maxSumRec(node->left, res, {atual.first, atual.second + "L"});
+    if (node->right != nullptr) maxSumRec(node->right, res, {atual.first, atual.second + "R"});
+  }
 };
 
 
