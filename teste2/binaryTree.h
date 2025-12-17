@@ -273,6 +273,20 @@ public:
     countEvenRec(node->left, res);
     countEvenRec(node->right, res);
   }
+
+  std::vector<int> sumLevels() {
+    std::vector<int> res = {};
+    sumLevelsRec(root, 0, res);
+    return res;
+  }
+
+  void sumLevelsRec(Node* node, int atual, std::vector<int>& res){
+    if (node == nullptr) return;
+    if ((int)res.size() <= atual) res.resize(atual+1, 0);
+    res[atual] += node->value;
+    sumLevelsRec(node->left, atual + 1, res);
+    sumLevelsRec(node->right, atual + 1, res);
+  }
 };
 
 
