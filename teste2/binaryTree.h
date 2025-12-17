@@ -301,6 +301,35 @@ public:
     if (node->left != nullptr) maxSumRec(node->left, res, {atual.first, atual.second + "L"});
     if (node->right != nullptr) maxSumRec(node->right, res, {atual.first, atual.second + "R"});
   }
+
+  // int countOddLevels(){
+  //   std::vector<bool> res;
+  //   for (int i = 0; i < height() + 1; i++){
+  //     res.push_back(false);
+  //   }
+  //   countOddLevelsRec(root, 0, res);
+  //   return std::count(res.begin(), res.end(), true);
+  // }
+
+  // void countOddLevelsRec(Node * node, int atual, std::vector<bool>& res){
+  //   if(node == nullptr) return;
+  //   if (node->value % 2 != 0) res[atual] = true;
+  //   countOddLevelsRec(node->left, atual + 1, res);
+  //   countOddLevelsRec(node->right, atual + 1, res);
+  // }
+
+  // int countSingleChild(){
+  //   int res = 1;
+  //   countSingleChildRec(root, res);
+  //   return res;
+  // }
+
+  // void countSingleChildRec(Node * node, int& res){
+  //   if(node == nullptr) return;
+  //   if ((node->left != nullptr) != (node->right != nullptr)) res++;
+  //   countSingleChildRec(node->left, res);
+  //   countSingleChildRec(node->right, res);    
+  // }
 };
 
 

@@ -24,6 +24,7 @@ class Graph {
   struct Node {
     std::list<Edge> adj; // The list of outgoing edges (to adjacent nodes)
     bool visited;        // Has the node been visited in a graph traversal?
+    int distance;
   };
 	
   int n;                   // Graph size (vertices are numbered from 1 to n)
@@ -127,7 +128,46 @@ public:
     }
   }
 
-  
+
+  // int nEvenComponents() {
+  //   int res = 0;
+  //   for (int i = 1; i < nodes.size(); i++){
+  //     bool temp = false;
+  //     if(!nodes[i].visited) res++;
+  //     visitAllAdj2(i, temp);
+  //   }
+  //   return res;
+  // }
+
+  // void visitAllAdj2 (int node, bool& temp) {
+  //   nodes[node].visited = true;
+  //   if(!temp && node % 2 == 0) temp = true;
+  //   for (auto e : nodes[node].adj){
+  //     if (!nodes[e.dest].visited) visitAllAdj2(e.dest, temp);
+  //   }
+  // }
+
+  // int numExtroverted(int v, int t) {
+  //   for (int i=1; i<=n; i++) nodes[i].visited = false;
+  //   for (int i=1; i<=n; i++) nodes[i].distance = 0;
+  //   std::queue<int> q;
+  //   q.push(v);
+  //   nodes[v].visited = true;
+  //   nodes[v].distance = 0;
+  //   while (!q.empty()) {
+  //     int u = q.front(); q.pop();      
+  //     if (nodes[u].adj.size() >= t) return nodes[u].distance;
+  //     for (auto e : nodes[u].adj) {
+  //       int w = e.dest;
+  //       if (!nodes[w].visited) {
+  //         nodes[w].distance = nodes[u].distance + 1;
+  //         q.push(w);
+  //         nodes[w].visited = true;
+  //       }
+  //     }
+  //   }
+  //   return -1;
+  // }
 };
 
 #endif

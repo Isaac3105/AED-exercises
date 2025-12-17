@@ -218,3 +218,24 @@ public:
 };
 
 #endif
+int numExtroverted(int v, int t) {
+  //   for (int i=1; i<=n; i++) nodes[i].visited = false;
+  //   for (int i=1; i<=n; i++) nodes[i].distance = 0;
+  //   std::queue<int> q;
+  //   q.push(v);
+  //   nodes[v].visited = true;
+  //   nodes[v].distance = 0;
+  //   while (!q.empty()) {
+  //     int u = q.front(); q.pop();      
+  //     if (nodes[u].adj.size() >= t) return nodes[u].distance;
+  //     for (auto e : nodes[u].adj) {
+  //       int w = e.dest;
+  //       if (!nodes[w].visited) {
+  //         nodes[w].distance = nodes[u].distance + 1;
+  //         q.push(w);
+  //         nodes[w].visited = true;
+  //       }
+  //     }
+  //   }
+  //   return -1;
+  // }
