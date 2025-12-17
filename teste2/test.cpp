@@ -1,19 +1,23 @@
+
+
 #include <iostream>
-#include <list>
 #include "graph.h"
 
 int main() {
 
-  // Number of graphs to test
-  int n;
-  std::cin >> n;
+  // Read one input graph
+  Graph *g = Graph::readGraph();
 
-  // For each graph: read, call the method and delete graph at the end
-  for (int i=1; i<=n; i++) {
-    Graph *g = Graph::readGraph();
-    std::cout << "Graph #" << i << ": hasCycle() = " << (g->hasCycle()?"true":"false") << std::endl;
-    delete g;
+  // read q pairs of integers to indicate the queries
+  int q;
+  std::cin >> q;
+  for (int i=0; i<q; i++) {
+    int a, b;
+    std::cin >> a >> b;
+    std::cout << "g->distance(" << a << "," << b << ") = " << g->distance(a,b) << std::endl;    
   }
-    
+  
+  delete g;
+  
   return 0;
 }
