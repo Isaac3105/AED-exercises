@@ -248,6 +248,26 @@ public:
     }
     return -1;
   }
+
+  int diameter(){
+    for (int i = 1; i <= n; ++i) nodes[i].visited = false;
+    int comps = 0;
+    for (int i = 1; i <= n; ++i) {
+      if (!nodes[i].visited) {
+        ++comps;
+        visitAllAdj(nodes[i]);
+      }
+    }
+    if (comps > 1) return -1;
+    int res = 0;
+    for (int i = 1; i <= n; ++i) {
+      for (int j = i+1; j <= n; ++j) {
+        int d = distance(i, j);
+        if (d > res) res = d;
+      }
+    }
+    return res;
+  }
 };
 
 #endif
